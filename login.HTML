@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WebGo | Login</title>
+
+<style>
+:root{
+    --bg:#0B1020;
+    --panel:#151B2F;
+    --sand:#D9C2A3;
+    --white:#F8F5EF;
+    --muted:#A8A6A0;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{
+    min-height:100vh;background:var(--bg);color:var(--white);
+    display:grid;place-items:center;padding:20px;
+}
+.card{
+    width:100%;max-width:440px;padding:38px 32px;
+    background:#ffffff08;border:1px solid #d9c2a333;
+    border-radius:22px;box-shadow:0 25px 80px #0005;
+}
+.logo-area{
+    height:90px;display:flex;justify-content:center;
+    align-items:center;margin-bottom:20px;
+}
+.logo-area img{max-width:190px;max-height:85px;object-fit:contain}
+h1{text-align:center;font-size:30px;margin-bottom:10px}
+h1 span{color:var(--sand)}
+.subtitle{
+    text-align:center;color:var(--muted);font-size:14px;
+    line-height:1.6;margin-bottom:28px;
+}
+.group{margin-bottom:18px}
+.group label{
+    display:block;color:var(--sand);font-size:12px;
+    letter-spacing:1px;font-weight:bold;margin-bottom:9px;
+}
+.group input{
+    width:100%;padding:14px;border-radius:10px;
+    border:1px solid #d9c2a333;background:var(--panel);
+    color:var(--white);outline:none;font-size:15px;
+}
+.group input:focus{border-color:var(--sand)}
+.main-btn{
+    width:100%;border:0;border-radius:25px;padding:14px;
+    background:var(--sand);color:var(--bg);
+    font-weight:bold;font-size:15px;cursor:pointer;
+}
+.switch{text-align:center;color:var(--muted);font-size:14px;margin-top:22px}
+.switch button{
+    border:0;background:none;color:var(--sand);
+    font-weight:bold;cursor:pointer;font-size:14px;
+}
+.message{text-align:center;min-height:20px;margin-top:13px;font-size:13px}
+.error{color:#ff9b9b}.success{color:#a9e6b4}
+.demo{
+    text-align:center;color:#999;background:#ffffff08;
+    padding:12px;border-radius:10px;font-size:12px;
+    line-height:1.7;margin-top:20px;
+}
+.back{
+    display:block;text-align:center;margin-top:22px;
+    color:var(--muted);font-size:13px;text-decoration:none;
+}
+@media(max-width:450px){.card{padding:30px 22px}}
+/* Login पेज का प्रोफेशनल डार्क-ग्रीन मेकओवर */
+body {
+    background: radial-gradient(circle at top left, #082E21, hsl(159, 83%, 7%) 60%) !important;
+    color: #F8F5EF !important;
+}
+
+/* मुख्य लॉगिन कार्ड */
+body > div, .login-box, .card, .container {
+    background: rgba(5, 31, 22, 0.85) !important;
+    border: 1px solid rgba(16, 185, 129, 0.28) !important;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(16, 185, 129, 0.08) !important;
+    backdrop-filter: blur(16px) !important;
+    border-radius: 22px !important;
+}
+
+/* लेबल और हल्का टेक्स्ट */
+label {
+    color: #A7F3D0 !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.8px !important;
+}
+
+p {
+    color: #A9A6A0 !important;
+}
+
+/* इनपुट बॉक्स (User ID और Password) */
+input {
+    background: #031710 !important;
+    border: 1px solid rgba(16, 185, 129, 0.25) !important;
+    color: #F8F5EF !important;
+    border-radius: 12px !important;
+    transition: all 0.3s ease !important;
+}
+
+input:focus {
+    border-color: #10B981 !important;
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15) !important;
+    outline: none !important;
+}
+
+/* Login to WebGo बटन */
+button, input[type="submit"], .btn {
+    background: #10B981 !important;
+    color: #031A12 !important;
+    font-weight: 800 !important;
+    border-radius: 12px !important;
+    border: none !important;
+    box-shadow: 0 10px 25px rgba(16, 185, 129, 0.25) !important;
+    transition: all 0.3s ease !important;
+    cursor: pointer !important;
+}
+
+button:hover, input[type="submit"]:hover, .btn:hover {
+    background: #34D399 !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 15px 30px rgba(16, 185, 129, 0.35) !important;
+}
+
+/* नीचे वाला Demo Account बॉक्स */
+div div {
+    background: rgba(3, 23, 16, 0.7) !important;
+    border-color: rgba(16, 185, 129, 0.18) !important;
+    border-radius: 14px !important;
+}
+
+/* Create User और Back to Home लिंक्स */
+a {
+    color: #10B981 !important;
+    text-decoration: none !important;
+    transition: 0.3s !important;
+}
+
+a:hover {
+    color: #34D399 !important;
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+    <div class="logo-area">
+        <img src="PP.png"WebGo Logo" style="width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid #474948; margin: 0 auto 14px; display: block; box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);">
+
+    </div>
+
+    <section id="loginSection">
+
+        <h1>Welcome to <span>WebGo</span></h1>
+        <p class="subtitle">Sign in to continue to your webpage generator.</p>
+
+        <div class="group">
+            <label for="loginUser">USER ID</label>
+            <input id="loginUser" autocomplete="username"
+                   placeholder="Enter your User ID">
+        </div>
+
+        <div class="group">
+            <label for="loginPass">PASSWORD</label>
+            <input id="loginPass" type="password"
+                   autocomplete="current-password"
+                   placeholder="Enter your password">
+        </div>
+
+        <button class="main-btn" onclick="loginUser()">
+            Login to WebGo
+        </button>
+
+        <div id="loginMessage" class="message"></div>
+
+        <p class="switch">
+            Don't have an account?
+            <button onclick="showCreate()">Create User</button>
+        </p>
+
+        <div class="demo">
+            Demo account<br>
+            User ID: <b>webgo</b><br>
+            Password: <b>12345</b>
+        </div>
+
+    </section>
+
+    <section id="createSection" hidden>
+
+        <h1>Create Your <span>Account</span></h1>
+        <p class="subtitle">Create your WebGo demo account.</p>
+
+        <div class="group">
+            <label for="newUser">USER ID</label>
+            <input id="newUser" placeholder="Choose a User ID">
+        </div>
+
+        <div class="group">
+            <label for="newPass">PASSWORD</label>
+            <input id="newPass" type="password"
+                   placeholder="At least 5 characters">
+        </div>
+
+        <div class="group">
+            <label for="confirmPass">CONFIRM PASSWORD</label>
+            <input id="confirmPass" type="password"
+                   placeholder="Enter password again">
+        </div>
+
+        <button class="main-btn" onclick="createUser()">
+            Create Account
+        </button>
+
+        <div id="createMessage" class="message"></div>
+
+        <p class="switch">
+            Already have an account?
+            <button onclick="showLogin()">Login</button>
+            
+        </p>
+
+    </section>
+
+    <a class="back" href="index.html">← Back to Home</a>
+
+</main>
+
+<script>
+const USERS_KEY="webgoUsers";
+
+function getUsers(){
+    try{
+        return JSON.parse(localStorage.getItem(USERS_KEY)) || [];
+    }catch(error){
+        return [];
+    }
+}
+
+function initialize(){
+    let users=getUsers();
+
+    if(!users.some(user=>user.userId==="webgo")){
+        users.push({userId:"webgo",password:"12345"});
+        localStorage.setItem(USERS_KEY,JSON.stringify(users));
+    }
+}
+
+function showCreate(){
+    document.getElementById("loginSection").hidden=true;
+    document.getElementById("createSection").hidden=false;
+    clearMessages();
+}
+
+function showLogin(){
+    document.getElementById("createSection").hidden=true;
+    document.getElementById("loginSection").hidden=false;
+    clearMessages();
+}
+
+function clearMessages(){
+    document.getElementById("loginMessage").textContent="";
+    document.getElementById("createMessage").textContent="";
+}
+
+function message(id,text,type){
+    const element=document.getElementById(id);
+    element.textContent=text;
+    element.className="message "+type;
+}
+
+function createUser(){
+
+    const userId=document.getElementById("newUser").value.trim();
+    const password=document.getElementById("newPass").value;
+    const confirm=document.getElementById("confirmPass").value;
+
+    if(!userId || !password || !confirm){
+        return message("createMessage","Please fill all fields.","error");
+    }
+
+    if(password.length<5){
+        return message("createMessage","Password must contain at least 5 characters.","error");
+    }
+
+    if(password!==confirm){
+        return message("createMessage","Passwords do not match.","error");
+    }
+
+    const users=getUsers();
+
+    if(users.some(user=>user.userId.toLowerCase()===userId.toLowerCase())){
+        return message("createMessage","This User ID already exists.","error");
+    }
+
+    users.push({userId,password});
+    localStorage.setItem(USERS_KEY,JSON.stringify(users));
+
+    document.getElementById("newUser").value="";
+    document.getElementById("newPass").value="";
+    document.getElementById("confirmPass").value="";
+
+    message("createMessage","Account created successfully.","success");
+
+    setTimeout(showLogin,1100);
+}
+
+function loginUser(){
+
+    const userId=document.getElementById("loginUser").value.trim();
+    const password=document.getElementById("loginPass").value;
+
+    if(!userId || !password){
+        return message("loginMessage","Enter your User ID and password.","error");
+    }
+
+    const user=getUsers().find(
+        account=>account.userId===userId && account.password===password
+    );
+
+    if(!user){
+        return message("loginMessage","Invalid User ID or password.","error");
+    }
+
+    localStorage.setItem("webgoCurrentUser",user.userId);
+    localStorage.setItem("webgoLoggedIn","true");
+
+    window.location.href="generater.html";
+}
+
+document.getElementById("loginPass").addEventListener("keydown",event=>{
+    if(event.key==="Enter")loginUser();
+});
+
+document.getElementById("confirmPass").addEventListener("keydown",event=>{
+    if(event.key==="Enter")createUser();
+});
+
+initialize();
+</script>
+<style>
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+body > div, .login-box, .card, .container {
+    animation: fadeUp 0.5s ease-out;
+}
+.pass-wrap {
+    position: relative;
+    width: 100%;
+}
+.eye-btn {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #A7F3D0 !important;
+    font-size: 13px;
+    padding: 4px !important;
+    width: auto !important;
+    margin: 0 !important;
+}
+.demo-fill-btn {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 5px 12px !important;
+    font-size: 12px !important;
+    border-radius: 8px !important;
+    background: rgba(16, 185, 129, 0.15) !important;
+    color: #34D399 !important;
+    border: 1px solid rgba(16, 185, 129, 0.35) !important;
+    box-shadow: none !important;
+    width: auto !important;
+}
+</style>
+
+<script>
+// 1. Password Show/Hide बटन जोड़ना
+const passInput = document.querySelector('input[type="password"]');
+if (passInput) {
+    const wrap = document.createElement('div');
+    wrap.className = 'pass-wrap';
+    passInput.parentNode.insertBefore(wrap, passInput);
+    wrap.appendChild(passInput);
+
+    const eye = document.createElement('button');
+    eye.type = 'button';
+    eye.className = 'eye-btn';
+    eye.innerText = 'Show';
+    eye.onclick = () => {
+        if (passInput.type === 'password') {
+            passInput.type = 'text';
+            eye.innerText = 'Hide';
+        } else {
+            passInput.type = 'password';
+            eye.innerText = 'Show';
+        }
+    };
+    wrap.appendChild(eye);
+}
+
+// 2. Demo Account पर One-Click Auto-Fill बटन जोड़ना
+const boxes = document.querySelectorAll('div');
+boxes.forEach(box => {
+    if (box.children.length === 0 || box.innerText.includes('Demo account')) {
+        if (box.innerText.includes('12345') && !box.querySelector('.demo-fill-btn')) {
+            const fillBtn = document.createElement('button');
+            fillBtn.type = 'button';
+            fillBtn.className = 'demo-fill-btn';
+            fillBtn.innerText = '⚡ Auto-Fill Demo';
+            fillBtn.onclick = () => {
+                const userInput = document.querySelector('input[type="text"], input:not([type="password"])');
+                if (userInput) userInput.value = 'webgo';
+                if (passInput) passInput.value = '12345';
+            };
+            box.appendChild(fillBtn);
+        }
+    }
+});
+</script>
+
+</body>
+</html>

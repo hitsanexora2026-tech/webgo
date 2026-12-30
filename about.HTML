@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WebGo | About</title>
+
+<style>
+:root{
+    --bg:#0B1020;
+    --sand:#D9C2A3;
+    --white:#F8F5EF;
+    --muted:#A8A6A0;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#032016
+;color:var(--white)}
+.navbar{
+    height:80px;padding:0 7%;
+    display:flex;align-items:center;justify-content:space-between;
+    border-bottom:1px solid #d9c2a322;
+}
+.logo{width:150px;height:50px;display:flex;align-items:center
+overflow: hidden;
+}
+.logo img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.navbar a:last-child{color:var(--sand);text-decoration:none}
+.about{
+    max-width:900px;width:90%;margin:auto;
+    padding:65px 15px 80px;text-align:center;
+}
+..big-logo{
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 24px;
+  border: 2px solid #1db978;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0b1913;
+  box-shadow: 0 0 40px rgba(29, 185, 120, 0.25);
+  overflow: hidden;
+}
+.big-logo img{
+  width: 30%;
+  height: 30%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.label{color:var(--sand);font-size:12px;letter-spacing:4px;margin-bottom:18px}
+h1{font-size:clamp(38px,6vw,55px);margin-bottom:22px}
+h1 span,h2 span{color:var(--sand)}
+.intro{
+    max-width:760px;margin:auto;color:var(--muted);
+    font-size:16px;line-height:1.9;
+}
+.line{width:70px;height:2px;background:var(--sand);margin:48px auto}
+.content{max-width:820px;margin:auto}
+.text-section{margin-bottom:48px}
+.text-section h2{font-size:30px;margin-bottom:17px}
+.text-section p{
+    color:var(--muted);font-size:15px;
+    line-height:1.9;margin-bottom:13px;
+}
+.quote{
+    padding:30px 20px;border-top:1px solid #d9c2a333;
+    border-bottom:1px solid #d9c2a333;
+    color:var(--sand);font-size:19px;line-height:1.7;
+}
+footer{
+    text-align:center;padding:24px;
+    border-top:1px solid #d9c2a322;color:#777;font-size:13px;
+}
+footer span{color:var(--sand)}
+@media(max-width:600px){
+    .big-logo{width:180px;height:180px}
+    .big-logo img{width:140px;height:140px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">
+        <img src="PP.png" alt="WebGo Logo">
+    </a>
+    <a href="index.html" class="back-btn">← Back to Home</a>
+
+</header>
+
+<main class="about">
+
+    <div class="big-logo">
+        <img src="PP.png" alt="WebGo Logo">
+    </div>
+
+    <div class="label">ABOUT WEBGO</div>
+
+    <h1>Making Web Creation <span>Simple.</span></h1>
+
+    <p class="intro">
+        WebGo is a webpage generation platform
+        created with one simple idea — making website creation
+        easier and more understandable for beginners.
+        Instead of starting with complicated coding and
+        technical concepts, beginners can start with their
+        own ideas and use our website to turn those ideas into webpages.
+    </p>
+
+    <div class="line"></div>
+
+    <div class="content">
+
+        <section class="text-section">
+            <h2>Our <span>Goal</span></h2>
+
+            <p>
+                Our goal is to make webpage creation more
+                accessible to people who are just beginning
+                their journey in web development.
+            </p>
+
+            <p>
+                Many beginners have creative ideas but feel
+                confused when they first meet HTML, CSS and
+                JavaScript. WebGo aims to make that first step
+                easier, so they can focus on their ideas and
+                understand how a webpage takes shape.
+            </p>
+        </section>
+
+        <section class="text-section">
+            <h2>Our <span>Ambition</span></h2>
+
+            <p>
+                Our ambition is to build a beginner-friendly
+                place where people can explore web development,
+                experiment with their ideas and gradually turn
+                imagination into real webpages.
+            </p>
+
+            <p>
+                We want to encourage learning through creating.
+                Technology should feel approachable, and every
+                beginner deserves a simple place to start.
+            </p>
+        </section>
+
+        <div class="quote">
+            “Your first webpage doesn't have to be perfect.
+            It just needs to be the beginning.”
+        </div>
+
+    </div>
+</main>
+
+<footer>
+    © 2026 <span>WebGo</span> — Built for beginners.
+</footer>
+
+</body>
+</html>

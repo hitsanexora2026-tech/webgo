@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WEBGO | Webpage Generator</title>
+
+<style>
+
+:root{
+    --midnight:hsl(159, 83%, 7%);
+    --midnight-light:#06241B;
+    --sand:#10B981;
+    --sand-light:#34D399;
+    --sand-dark:#B99D7C;
+    --white:#F8F5EF;
+    --muted:#A9A6A0;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--midnight);
+    color:var(--white);
+    overflow-x:hidden;
+}
+
+/* BACKGROUND GLOW */
+
+body::before{
+    content:"";
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:var(--sand);
+    opacity:.08;
+    filter:blur(180px);
+    top:-180px;
+    left:-150px;
+    z-index:-1;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:#59657D;
+    opacity:.10;
+    filter:blur(180px);
+    bottom:-200px;
+    right:-150px;
+    z-index:-1;
+}
+
+/* NAVBAR */
+
+nav{
+    width:92%;
+    max-width:1500px;
+    margin:20px auto;
+    padding:14px 20px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    background: rgba(255, 255, 255, 0.05);
+border: 1px solid rgba(16, 185, 129, 0.3);
+
+
+    backdrop-filter:blur(15px);
+
+    border-radius:18px;
+}
+
+/* LOGO */
+
+.logo{width:150px;height:50px;display:flex;align-items:center}
+.logo img {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #616865;
+}
+
+
+
+
+.nav-links{
+    display:flex;
+    gap:28px;
+}
+
+.nav-links a{
+    color:#0f0f0e;
+    text-decoration:none;
+    font-size:16px;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:#F2D2BD;
+}
+
+.login{
+    color:var(--midnight);
+    background:var(--sand);
+    text-decoration:none;
+
+    padding:10px 18px;
+
+    border-radius:10px;
+    font-weight:bold;
+
+    transition:.3s;
+}
+
+.login:hover{
+    background:var(--sand-light);
+    transform:translateY(-2px);
+}
+
+/* HERO */
+
+.hero{
+    width:92%;
+    max-width:1200px;
+
+    margin:90px auto;
+
+    display:grid;
+    grid-template-columns:1fr 1fr;
+
+    gap:65px;
+
+    align-items:center;
+}
+
+.badge{
+    display:inline-block;
+
+    padding:8px 14px;
+
+    border-radius:30px;
+
+    color:var(--sand-light);
+
+    background: rgba(255, 255, 255, 0.05);
+    
+
+    border:1px solid rgba(217,194,163,.28);
+
+    font-size:12px;
+
+    letter-spacing:1px;
+
+    margin-bottom:22px;
+}
+
+.hero h1{
+    font-size:70px;
+
+    line-height:1.02;
+
+    letter-spacing:-3px;
+}
+
+.gradient{
+    color:var(--sand);
+}
+
+.hero p{
+    color:var(--muted);
+
+    line-height:1.8;
+
+    margin:25px 0;
+
+    max-width:550px;
+
+    font-size:16px;
+}
+
+.buttons{
+    display:flex;
+    gap:15px;
+}
+
+.primary{
+    display:inline-block;
+
+    padding:14px 23px;
+
+    color:var(--midnight);
+
+    background:var(--sand);
+
+    text-decoration:none;
+
+    border-radius:11px;
+
+    font-weight:bold;
+
+    transition:.3s;
+}
+
+.primary:hover{
+    background:var(--sand-light);
+
+    transform:translateY(-3px);
+
+    box-shadow:0 15px 35px (255, 255, 255, 0.05) ;
+}
+
+.secondary{
+    display:inline-block;
+
+    padding:14px 23px;
+
+    color:var(--sand-light);
+
+    text-decoration:none;
+
+    border:1px solid rgba(217,194,163,.3);
+
+    border-radius:11px;
+
+    transition:.3s;
+}
+
+.secondary:hover{
+    background:rgba(217,194,163,.08);
+}
+
+/* WEBSITE PREVIEW */
+
+.preview-area{
+    position:relative;
+}
+
+.preview{
+    background:var(--midnight-light);
+
+    border:1px solid rgba(217,194,163,.2);
+
+    border-radius:22px;
+
+    overflow:hidden;
+
+    box-shadow:0 30px 80px rgba(0,0,0,.45);
+
+    transform:perspective(1000px) rotateY(-4deg);
+
+    transition:.5s;
+}
+
+.preview:hover{
+    transform:perspective(1000px) rotateY(0deg);
+}
+
+.browser{
+    height:45px;
+
+    background: #041811;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    padding:0 15px;
+}
+
+.dot{
+    width:9px;
+    height:9px;
+
+    border-radius:50%;
+
+    background:#64645F;
+}
+
+.address{
+    margin-left:12px;
+
+    flex:1;
+
+    background:#1C2338;
+
+    color:#777A82;
+
+    padding:6px 10px;
+
+    border-radius:6px;
+
+    font-size:10px;
+}
+
+.website{
+    padding:35px;
+
+    min-height:350px;
+}
+
+.website-nav{
+    display:flex;
+
+    justify-content:space-between;
+}
+
+.website-logo{
+    color:var(--sand);
+
+    font-weight:bold;
+}
+
+.small-lines{
+    display:flex;
+
+    gap:8px;
+}
+
+.small-lines span{
+    width:30px;
+    height:5px;
+
+    background:#343B4E;
+
+    border-radius:5px;
+}
+
+.website-content{
+    margin-top:65px;
+}
+
+.website-content h2{
+    font-size:33px;
+
+    line-height:1.15;
+}
+
+.website-content h2 span{
+    color:var(--sand);
+}
+
+.fake-text{
+    width:62%;
+    height:7px;
+
+    background:#292F42;
+
+    border-radius:5px;
+
+    margin-top:18px;
+}
+
+.fake-button{
+    width:115px;
+    height:34px;
+
+    margin-top:26px;
+
+    border-radius:7px;
+
+    background:var(--sand);
+}
+
+/* FLOATING CARDS */
+
+.float{
+    position:absolute;
+
+    background:rgba(21,27,47,.95);
+
+    border:1px solid rgba(217,194,163,.25);
+
+    padding:12px 16px;
+
+    border-radius:11px;
+
+    box-shadow:0 15px 30px rgba(0,0,0,.4);
+
+    font-size:12px;
+
+    color:var(--sand-light);
+}
+
+.float-one{
+    top:35px;
+    right:-20px;
+}
+
+.float-two{
+    bottom:25px;
+    left:-20px;
+}
+
+/* SECTION */
+
+.section{
+    text-align:center;
+
+    margin:120px auto 40px;
+
+    width:90%;
+}
+
+.tag{
+    color:var(--sand);
+
+    letter-spacing:3px;
+
+    font-size:11px;
+}
+
+.section h2{
+    font-size:40px;
+
+    margin-top:12px;
+}
+
+.section p{
+    color:var(--muted);
+
+    margin:15px auto;
+
+    max-width:600px;
+
+    line-height:1.7;
+}
+
+/* FEATURES */
+
+.features{
+    width:90%;
+
+    max-width:1100px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:20px;
+}
+
+.feature{
+    padding:30px;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,.025);
+
+    border:1px solid rgba(217,194,163,.13);
+
+    transition:.3s;
+}
+
+.feature:hover{
+    transform:translateY(-7px);
+
+    border-color:rgba(217,194,163,.4);
+
+    background:rgba(217,194,163,.045);
+}
+
+.icon{
+    width:48px;
+    height:48px;
+
+    display:grid;
+
+    place-items:center;
+
+    border-radius:13px;
+
+    background:rgba(217,194,163,.1);
+
+    color:var(--sand);
+
+    font-size:20px;
+
+    margin-bottom:20px;
+}
+
+.feature h3{
+    margin-bottom:10px;
+}
+
+.feature p{
+    color:var(--muted);
+
+    line-height:1.6;
+
+    font-size:14px;
+}
+
+/* STEPS */
+
+.steps{
+    width:90%;
+
+    max-width:900px;
+
+    margin:60px auto 110px;
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:20px;
+}
+
+.step{
+    text-align:center;
+}
+
+.number{
+    width:52px;
+    height:52px;
+
+    margin:auto;
+
+    display:grid;
+
+    place-items:center;
+
+    border-radius:50%;
+
+    background:var(--sand);
+
+    color:var(--midnight);
+
+    font-weight:bold;
+}
+
+.step h3{
+    margin-top:17px;
+}
+
+.step p{
+    color:var(--muted);
+
+    font-size:14px;
+
+    margin-top:8px;
+
+    line-height:1.5;
+}
+
+/* CTA */
+
+.cta{
+    width:90%;
+
+    max-width:1000px;
+
+    margin:0 auto 90px;
+
+    padding:60px 25px;
+
+    text-align:center;
+
+    border-radius:25px;
+
+    border:1px solid rgba(217,194,163,.25);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(217,194,163,.10),
+            rgba(21,27,47,.5)
+        );
+}
+
+.cta h2{
+    font-size:40px;
+}
+
+.cta p{
+    color:var(--muted);
+
+    margin:15px 0 28px;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+
+    padding:30px;
+
+    border-top:1px solid rgba(217,194,163,.12);
+
+    color:#72757D;
+
+    font-size:13px;
+}
+
+footer b{
+    color:var(--sand);
+}
+
+/* MOBILE */
+
+@media(max-width:800px){
+
+    .nav-links{
+        display:none;
+    }
+
+    .hero{
+        grid-template-columns:1fr;
+
+        margin-top:60px;
+    }
+
+    .hero h1{
+        font-size:50px;
+    }
+
+    .preview{
+        transform:none;
+    }
+
+    .features{
+        grid-template-columns:1fr;
+    }
+
+    .steps{
+        grid-template-columns:1fr;
+    }
+
+    .float-one{
+        right:5px;
+    }
+
+    .float-two{
+        left:5px;
+    }
+}
+.browser {
+    background: #03150E !important;
+    border-bottom: 1px solid rgba(16, 185, 129, 0.2) !important;
+}
+.address {
+    background: #08291D !important;
+    color: #A7F3D0 !important;
+}
+.float {
+    background: #051F16 !important;
+    border: 1px solid rgba(16, 185, 129, 0.4) !important;
+}
+.small-lines span, .fake-text {
+    background: #0D3D2B !important;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo">
+
+        <div class="logo-icon">
+        <!-- WEBGO Saved Image Logo -->
+<a href="#" style="display: inline-flex; align-items: center; text-decoration: none;">
+  <img 
+    src="PP.png" 
+    alt="WEBGO Logo" 
+    style="height: 45px; width: auto; object-fit: contain; mix-blend-mode: lighten;"
+  >
+  <span style="font-family: sans-serif; font-size: 26px; letter-spacing: 0.5px;"><strong style="color: #ffffff; font-weight: 800;">WEB</strong><span style="color: #3ab88e; font-weight: 500;">GO</span></span>
+
+</a>
+
+
+    </a>
+
+        </div>
+
+  </div>
+
+    <div class="nav-links">
+
+       
+
+    </div>
+<div style="margin-left: auto; display: flex; align-items: center; gap: 24px;">
+    <a href="about.html" style="color: #F8F5EF; text-decoration: none; font-size: 15px; font-weight: 600;">About</a>
+    <a href="login.html" class="login">Login</a>
+</div>
+
+    </a>
+
+</nav>
+
+
+<section class="hero" id="home">
+
+    <div>
+
+        <div class="badge">
+            ✦ NEXT-GENERATION WEB BUILDER
+        </div>
+
+        <h1>
+            Turn Ideas Into
+            <span class="gradient">
+                Webpages.
+            </span>
+        </h1>
+
+        <p>
+            Build beautiful webpages without starting
+            from scratch. Design, customize and generate
+            your website with WebGo.
+        </p>
+
+        <div class="buttons">
+
+            
+
+            <a href="#features" class="secondary">
+                Explore WebGo
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="preview-area">
+
+        <div class="preview">
+
+            <div class="browser">
+
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+
+                <div class="address">
+                    webgo.app / my-website
+                </div>
+
+            </div>
+
+
+            <div class="website">
+
+                <div class="website-nav">
+
+                    <div class="website-logo">
+                        MY WEBSITE
+                    </div>
+
+                    <div class="small-lines">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="website-content">
+
+                    <h2>
+                        Create Something
+                        <span>Amazing.</span>
+                    </h2>
+
+                    <div class="fake-text"></div>
+
+                    <div class="fake-button"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="float float-one">
+            ✦ Smart Design
+        </div>
+
+        <div class="float float-two">
+            ✓ Website Ready
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="section" id="features">
+
+    <div class="tag">
+        POWERFUL TOOLS
+    </div>
+
+    <h2>
+        Everything You Need
+    </h2>
+
+    <p>
+        Simple tools to create, customize and build
+        your own webpages.
+    </p>
+
+</section>
+
+
+<div class="features">
+
+    <div class="feature">
+
+        <div class="icon">
+            &lt;/&gt;
+        </div>
+
+        <h3>Easy Page Builder</h3>
+
+        <p>
+            Create webpage layouts without
+            complicated development steps.
+        </p>
+
+    </div>
+
+
+    <div class="feature">
+
+        <div class="icon">
+            ✦
+        </div>
+
+        <h3>Creative Designs</h3>
+
+        <p>
+            Start with modern layouts and
+            customize them with your own ideas.
+        </p>
+
+    </div>
+
+
+    <div class="feature">
+
+        <div class="icon">
+            ⚡
+        </div>
+
+        <h3>Fast Generation</h3>
+
+        <p>
+            Build your webpage quickly and
+            focus more on creativity.
+        </p>
+
+    </div>
+
+</div>
+
+
+<section class="section" id="how">
+
+    <div class="tag">
+        SIMPLE PROCESS
+    </div>
+
+    <h2>
+        Build. Design. Go.
+    </h2>
+
+</section>
+
+
+<div class="steps">
+
+    <div class="step">
+
+        <div class="number">01</div>
+
+        <h3>Choose</h3>
+
+        <p>
+            Select the type of webpage
+            you want to create.
+        </p>
+
+    </div>
+
+
+    <div class="step">
+
+        <div class="number">02</div>
+
+        <h3>Customize</h3>
+
+        <p>
+            Add your content, sections,
+            images and design.
+        </p>
+
+    </div>
+
+
+    <div class="step">
+
+        <div class="number">03</div>
+
+        <h3>Generate</h3>
+
+        <p>
+            Generate your webpage and
+            make your idea live.
+        </p>
+
+    </div>
+
+</div>
+
+
+<section class="cta">
+
+    <h2>
+        Your Idea. Your Website.
+    </h2>
+
+    <p>
+        Start creating your next webpage with WebGo.
+    </p>
+
+
+</section>
+
+
+<footer>
+
+    © 2026 <b>WEBGO</b> — Webpage Generator
+
+</footer>
+
+</body>
+</html>
